@@ -1,6 +1,6 @@
-# Lupa 2.5.5 para macOS
+# Lupa 2.5.6 para macOS
 
-Explorador y buscador local de archivos. Compilado para Apple Silicon con firma local. La carpeta de instalación es `~/Applications/Lupa.app`. [Descargar Lupa 2.5.5](https://raw.githubusercontent.com/GMMZAZ/Lupa/main/Lupa-2.5.5-macOS-arm64.zip).
+Explorador y buscador local de archivos. Compilado para Apple Silicon con firma local. La carpeta de instalación es `~/Applications/Lupa.app`. [Descargar Lupa 2.5.6](https://raw.githubusercontent.com/GMMZAZ/Lupa/main/Lupa-2.5.6-macOS-arm64.zip).
 
 ![Búsqueda de electromagnetismo en dos carpetas de prueba](Global.png)
 
@@ -113,7 +113,7 @@ Pulsa **⌥Espacio** mientras Lupa esté en ejecución. Puedes deshabilitar el a
 
 ## Explorar y ordenar
 
-- Pulsa **Ordenar** en la barra de filtros o haz clic derecho en un archivo y elige **Ordenar por**. Cada panel permite ordenar por nombre, fecha de modificación, tamaño o tipo. El modo automático muestra primero las carpetas y usa la relevancia al buscar.
+- Pulsa **Ordenar** en la barra de filtros o haz clic derecho en un archivo y elige **Ordenar por**. Cada panel permite ordenar por nombre, fecha de modificación, tamaño o tipo. Pulsa la flecha junto a **Ordenar** para alternar entre orden ascendente y descendente. El modo automático muestra primero las carpetas y usa la relevancia al buscar.
 
 - ⌘O elige carpeta, ⌘F enfoca el buscador, ⌘R actualiza, ⇧⌘. incluye archivos ocultos, ⌘↑ sube un nivel. Para ir atrás o adelante usa las flechas de la barra superior o ⌘[ y ⌘].
 - ⌘T abre otra pestaña de la ubicación actual. ⌘W cierra la pestaña o la ventana. ⌘1 muestra la cuadrícula, ⌘2 la lista.

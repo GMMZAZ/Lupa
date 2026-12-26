@@ -136,12 +136,12 @@ extension Model {
     }
     func sortMenu() -> NSMenu {
         let menu = NSMenu(title:"Ordenar por")
-        for option in Order.allCases {
+        for option in Order.criteria {
             let item = MenuAction(title:option.title(searching:!text.isEmpty),action:nil,keyEquivalent:"")
-            item.execute = { [weak self] in self?.order = option }
+            item.execute = { [weak self] in if self?.order.criterion != option { self?.order = option } }
             item.target = item
             item.action = #selector(MenuAction.run)
-            item.state = order == option ? .on : .off
+            item.state = order.criterion == option ? .on : .off
             menu.addItem(item)
         }
         return menu

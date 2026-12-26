@@ -31,16 +31,44 @@ enum Kind: String, CaseIterable {
     }
 }
 
-enum Order: String, CaseIterable {
-    case best = "Automático"
-    case name = "Nombre · A a Z", reverseName = "Nombre · Z a A"
-    case date = "Fecha de modificación · Recientes primero"
-    case oldest = "Fecha de modificación · Antiguos primero"
-    case size = "Tamaño · Mayor primero", smallest = "Tamaño · Menor primero"
-    case type = "Tipo de archivo"
+enum Order: CaseIterable {
+    case best, name, reverseName, date, oldest, size, smallest, type, reverseType
+
+    // Each menu entry selects a default direction. The arrow switches within that pair.
+    static let criteria: [Order] = [.best, .name, .date, .size, .type]
+
+    var criterion: Order {
+        switch self {
+        case .reverseName: return .name
+        case .oldest: return .date
+        case .smallest: return .size
+        case .reverseType: return .type
+        default: return self
+        }
+    }
+
+    var reversed: Order {
+        switch self {
+        case .name: return .reverseName
+        case .date: return .oldest
+        case .size: return .smallest
+        case .type: return .reverseType
+        default: return criterion
+        }
+    }
+
+    var descending: Bool {
+        self == .reverseName || self == .date || self == .size || self == .reverseType
+    }
 
     func title(searching: Bool) -> String {
-        self == .best && searching ? "Relevancia" : rawValue
+        switch self {
+        case .best: return searching ? "Relevancia" : "Automático"
+        case .name, .reverseName: return "Nombre"
+        case .date, .oldest: return "Fecha de modificación"
+        case .size, .smallest: return "Tamaño"
+        case .type, .reverseType: return "Tipo de archivo"
+        }
     }
 }
 
@@ -163,12 +191,12 @@ struct Query: Equatable {
                 guard let left = a.bytes, let right = b.bytes else {return a.bytes != nil}
                 return order == .size ? left > right : left < right
             }
-        case .type:
+        case .type, .reverseType:
             if a.kind != b.kind {
                 if a.kind == .folder || b.kind == .folder {return a.kind == .folder}
-                return a.kind.rawValue < b.kind.rawValue
+                return order.descending ? a.kind.rawValue > b.kind.rawValue : a.kind.rawValue < b.kind.rawValue
             }
-            if a.kind != .folder && a.ext != b.ext {return a.ext < b.ext}
+            if a.kind != .folder && a.ext != b.ext {return order.descending ? a.ext > b.ext : a.ext < b.ext}
         case .oldest: if a.modified != b.modified {return a.modified < b.modified}
         case .date,.best: if a.modified != b.modified {return a.modified > b.modified}
         }

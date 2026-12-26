@@ -53,6 +53,14 @@ struct SearchTests {
         precondition(sorted(.size) == [two.name,ten.name,folder.name])
         precondition(sorted(.smallest) == [ten.name,two.name,folder.name])
         precondition(sorted(.type) == [folder.name,two.name,ten.name])
+        for option in Order.criteria where option != .best {
+            precondition(option.reversed.reversed == option)
+            precondition(option.reversed.criterion == option)
+            precondition(option.reversed.descending != option.descending)
+        }
+        let pdf = Entry(path:"/Ejemplo.pdf")
+        let types = try Query("", order:.reverseType).results(in:[pdf,folder,two])
+        precondition(types.map(\.path) == [folder.path,two.path,pdf.path])
         let hidden = try Scanner.scan(root, hidden: true)
         precondition(hidden.entries.contains { $0.name == "secreto" } && hidden.entries.contains { $0.name == ".env" })
         let missing = try Scanner.scan(root.appendingPathComponent("ausente"), hidden: false)

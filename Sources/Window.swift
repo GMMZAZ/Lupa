@@ -530,20 +530,36 @@ private struct Welcome: View {
 private struct SortMenu: View {
     @ObservedObject var model: Model
 
+    private var criterion: Binding<Order> {
+        Binding(get: { model.order.criterion }, set: { option in
+            if model.order.criterion != option { model.order = option }
+        })
+    }
+
     var body: some View {
-        Menu {
-            Picker("Ordenar por", selection: $model.order) {
-                ForEach(Order.allCases, id: \.self) { option in
-                    Text(option.title(searching: !model.text.isEmpty)).tag(option)
-                }
-            }.pickerStyle(.inline)
-        } label: {
-            HStack(spacing: 4) {
-                Image(systemName: "arrow.up.arrow.down")
-                Text("Ordenar")
-            }.font(.system(size: 12, weight: .medium))
-                .foregroundStyle(model.order == .best ? Color.secondary : Color.lupa)
-        }.menuStyle(.borderlessButton).fixedSize()
-            .help("Ordenar por · " + model.order.title(searching: !model.text.isEmpty))
+        let automatic = model.order == .best
+        let relevance = automatic && !model.text.isEmpty
+        let direction: Order = automatic ? (model.root == Place.recent ? .date : .name) : model.order
+        let action = direction.descending ? "Ordenar de forma ascendente" : "Ordenar de forma descendente"
+        HStack(spacing: 3) {
+            Menu {
+                Picker("Ordenar por", selection: criterion) {
+                    ForEach(Order.criteria, id: \.self) { option in
+                        Text(option.title(searching: !model.text.isEmpty)).tag(option)
+                    }
+                }.pickerStyle(.inline)
+            } label: {
+                Text("Ordenar").font(.system(size: 12, weight: .medium))
+                    .foregroundStyle(automatic ? Color.secondary : Color.lupa)
+            }.menuStyle(.borderlessButton).fixedSize()
+                .help("Ordenar por · " + model.order.title(searching: !model.text.isEmpty))
+            Button { model.order = direction.reversed } label: {
+                Image(systemName: direction.descending ? "arrow.down" : "arrow.up")
+                    .font(.system(size: 12, weight: .semibold))
+                    .frame(width: 24, height: 26).contentShape(Rectangle())
+            }.buttonStyle(FlatButton()).disabled(relevance)
+                .accessibilityLabel(action)
+                .help(relevance ? "Elige un criterio para cambiar el sentido" : action)
+        }.fixedSize()
     }
 }

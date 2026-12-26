@@ -88,7 +88,7 @@ extension Query {
             let noise = stopwords.union(["todos","todas","mis","mi","que","descargue","descargados","descargadas","archivos","archivo","contienen","contiene","modificados","modificadas","ultimo","ultima"])
             s = terms(s).filter{!noise.contains($0)}.joined(separator:" ")
         }
-        var result = Query(s,kind:type,order:original.contains("ultim") ? .date:order)
+        var result = Query(s,kind:type,order:order == .best && original.contains("ultim") ? .date:order)
         result.scope = scope
         result.extensions = ext
         result.dates = interval
