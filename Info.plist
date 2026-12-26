@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>CFBundleExecutable</key><string>Lupa</string>
+  <key>CFBundleIdentifier</key><string>local.guim.Lupa</string>
+  <key>CFBundleURLTypes</key><array><dict><key>CFBundleURLName</key><string>local.guim.Lupa.search</string><key>CFBundleURLSchemes</key><array><string>lupa-guim</string></array></dict></array>
+  <key>CFBundleName</key><string>Lupa</string>
+  <key>CFBundleIconFile</key><string>Lupa</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleShortVersionString</key><string>2.5.3</string>
+  <key>CFBundleVersion</key><string>16</string>
+  <key>CFBundleDevelopmentRegion</key><string>es</string>
+  <key>LSMinimumSystemVersion</key><string>15.0</string>
+  <key>NSHighResolutionCapable</key><true/>
+  <key>NSAppleEventsUsageDescription</key><string>Para convertir las imágenes que selecciones en Finder, Lupa necesita consultar la selección.</string>
+  <key>NSDocumentsFolderUsageDescription</key><string>Lupa busca en Documentos y consulta sus carpetas para proponerte dónde guardar los archivos por tema.</string>
+  <key>NSDownloadsFolderUsageDescription</key><string>Lupa busca en Descargas y lee los documentos recientes para proponerte un nombre y una carpeta.</string>
+  <key>NSDesktopFolderUsageDescription</key><string>Lupa necesita leer los nombres y el contenido del Escritorio para incluirlos en tus búsquedas.</string>
+  <key>NSRemovableVolumesUsageDescription</key><string>Lupa busca por nombre y contenido en la unidad que has seleccionado.</string>
+  <key>NSNetworkVolumesUsageDescription</key><string>Lupa busca por nombre y contenido en la carpeta de red que has seleccionado.</string>
+</dict></plist>
