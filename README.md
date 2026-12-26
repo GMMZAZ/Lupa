@@ -1,6 +1,6 @@
-# Lupa 2.5.3 para macOS
+# Lupa 2.5.4 para macOS
 
-Explorador y buscador local de archivos. Compilado para Apple Silicon con firma local. La carpeta de instalación es `~/Applications/Lupa.app`. [Copia para este Mac](Lupa.zip).
+Explorador y buscador local de archivos. Compilado para Apple Silicon con firma local. La carpeta de instalación es `~/Applications/Lupa.app`. [Descargar Lupa 2.5.4](https://raw.githubusercontent.com/GMMZAZ/Lupa/main/Lupa-2.5.4-macOS-arm64.zip).
 
 ![Búsqueda de electromagnetismo en dos carpetas de prueba](Global.png)
 

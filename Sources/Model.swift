@@ -464,11 +464,19 @@ final class Model: ObservableObject {
         } catch { NSAlert(error:error).runModal() }
     }
 
-    func scan(incremental:Bool=false) {
+    func scan(incremental:Bool=false, afterTransfer:Bool=false, moved:[OperationRecord]=[]) {
         guard let root, let path=indexURL else {return}
         if waitingForQuery {waitingForQuery=false;observe()}
         let roots=scanRoots, virtual=virtual, collection=virtual || root.path==Place.applications.path
-        let changes = (incremental && !busy && !needsFullScan && pendingPaths.count<150) ? pendingPaths:Set<String>()
+        // Use the actual destination names, including collision suffixes.
+        let smallMove = !moved.isEmpty && moved.count < 75
+        if smallMove {
+            for item in moved {
+                pendingPaths.insert(item.old)
+                pendingPaths.insert(item.new)
+            }
+        }
+        let changes = ((incremental || smallMove) && !busy && !needsFullScan && pendingPaths.count<150) ? pendingPaths:Set<String>()
         let base=syncedRevision
         syncedRevision=nil
         let apps = root.path == Place.applications.path
@@ -481,7 +489,8 @@ final class Model: ObservableObject {
         refresh=nil;dirty=false
         busy=true;issue=nil;indexing=""
         let id=scanID, include=hidden, initial=report.entries.isEmpty, useOCR=ocr, excluded=excluded
-        scanTask = Task.detached(priority:.utility) { [weak self] in
+        let showFolderFirst = afterTransfer && !collection && text.isEmpty
+        scanTask = Task.detached(priority:afterTransfer ? .userInitiated : .utility) { [weak self] in
             do {
                 let started=Date()
                 try Task.checkCancellation()
@@ -498,15 +507,17 @@ final class Model: ObservableObject {
                 }
                 var canReadCache = initial && readCache
                 var directEntries: [Entry]?
-                if initial && !collection {
+                // Render the open directory without waiting for recursive indexing.
+                if (initial && !collection) || showFolderFirst {
                     let direct=try Scanner.scan(root,hidden:include,direct:true,excluded:excluded)
                     canReadCache = canReadCache && direct.firstError == nil
                     directEntries = direct.entries
                     let destinations=Self.folderDestinations(direct.entries,virtual:virtual)
                     DispatchQueue.main.async { [weak self] in
                         guard let self, self.scanID==id else {return}
-                        self.report=direct;self.indexed=direct.entries.count;self.setChildren(direct.entries,destinations:destinations)
-                        self.search()
+                        if initial {self.report=direct;self.indexed=direct.entries.count}
+                        self.setChildren(direct.entries,destinations:destinations)
+                        if initial || self.text.isEmpty {self.search(preserving:!initial)}
                     }
                 }
                 try Task.checkCancellation()

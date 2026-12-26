@@ -113,10 +113,10 @@ extension Model {
         let key=owner == nil ? nil:ObjectIdentifier(self)
         if workspace.focusedPane != key {workspace.focusedPane=key}
     }
-    func refreshPanes() {
+    func refreshPanes(moved:[OperationRecord]=[]) {
         // A transfer in the other pane should not start a global scan.
-        if root != Place.mac || !text.isEmpty || !visibleIndex.isEmpty {scan()}
-        peers.forEach{$0.scan()}
+        if root != Place.mac || !text.isEmpty || !visibleIndex.isEmpty {scan(afterTransfer:true,moved:moved)}
+        peers.forEach{$0.scan(afterTransfer:true)}
         if style.desktop { refreshDesktop() }
     }
     func extractHere() {

@@ -117,7 +117,7 @@ extension Model {
                 guard let self else { return }
                 if let operation = OperationRecord.group(result.records) { self.record(operation) }
                 let label = move ? "Movidos" : "Copiados"
-                self.finishTransfer(result, message: "\(label) · \(result.completed) a \(folder.lastPathComponent)")
+                self.finishTransfer(result, moved:result.failures == 0 ? result.records : [], message: "\(label) · \(result.completed) a \(folder.lastPathComponent)")
             }
         }
     }
@@ -147,9 +147,9 @@ extension Model {
         }
     }
 
-    func finishTransfer(_ result: TransferResult, message: String) {
+    func finishTransfer(_ result: TransferResult, moved:[OperationRecord]=[], message: String) {
         transferring = false
-        refreshPanes()
+        refreshPanes(moved:moved)
         notify(result.skipped > 0 ? message + " · Omitidos: \(result.skipped)" : message)
         if let error = result.firstError {
             let alert = NSAlert()

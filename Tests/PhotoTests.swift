@@ -172,6 +172,10 @@ final class MockPressure: NSEvent {
         precondition(grid.performDragOperation(drop))
         wait { !m.transferring && !m.busy && !m.searching && m.matches.count == 951 }
         precondition(m.operations.first?.members?.count == 3)
+        let indexedPaths = Set(m.visibleIndex.map(\.path))
+        for move in m.operations[0].members! {
+            precondition(!indexedPaths.contains(move.old) && indexedPaths.contains(move.new))
+        }
         m.undo(m.operations[0])
         wait { !m.transferring && !m.busy && !m.searching && m.matches.count == 954 }
         m.showGrid = false

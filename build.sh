@@ -22,3 +22,8 @@ if xattr -p com.apple.FinderInfo Lupa.app >/dev/null 2>&1; then
 fi
 codesign --verify Lupa.app
 echo "Lupa.app y Lupa.zip"
+
+# Publicación solo en el proyecto local del autor.
+if [[ "$PWD" == "$HOME/Documents/codex/Lupaa/Lupa-Guim" && "${PUBLICAR_GITHUB:-1}" == 1 ]]; then
+    python3 "$HOME/Documents/codex/publicar-app.py" Lupa
+fi
