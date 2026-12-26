@@ -105,6 +105,9 @@ final class MockPressure: NSEvent {
             view.mouseUp(with: mouse(.leftMouseUp,point))
             precondition(previewed.count == previous + 2 && previewed.last == item.path)
             let menu = view.menu(for: mouse(.rightMouseDown, point))!
+            let sort = menu.item(withTitle:"Ordenar por")!.submenu!
+            precondition(sort.items.count == Order.allCases.count)
+            precondition(sort.items.first?.state == .on)
             let button = menu.item(withTitle: "Obtener información")!
             precondition(NSApp.sendAction(button.action!, to: button.target, from: button))
             let panel = controller.infoPanel!

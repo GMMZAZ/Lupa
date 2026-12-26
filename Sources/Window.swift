@@ -349,13 +349,7 @@ struct MainView: View {
                 chip(active ? model.kind.rawValue : "Más", selected: active, drop: true)
             }.menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize()
             Spacer(minLength: 4)
-            Menu {
-                Picker("Ordenar por", selection: $model.order) {
-                    ForEach(Order.allCases, id: \.self) { Text($0.rawValue).tag($0) }
-                }.pickerStyle(.inline)
-            } label: {
-                Image(systemName: "arrow.up.arrow.down").font(.system(size: 13, weight: .medium)).frame(width: 26)
-            }.menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize().help("Ordenar por \(model.order.rawValue.lowercased())")
+            SortMenu(model:model.activePane)
         }
         .lineLimit(1).padding(.horizontal, 21).frame(height: 46).padding(.bottom, 4)
     }
@@ -530,5 +524,26 @@ private struct Welcome: View {
             Label("El índice se guarda en este Mac. Puedes borrarlo desde el menú de opciones.", systemImage: "lock")
                 .font(.system(size: 12)).foregroundStyle(.secondary).padding(.bottom, 22)
         }.frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+}
+
+private struct SortMenu: View {
+    @ObservedObject var model: Model
+
+    var body: some View {
+        Menu {
+            Picker("Ordenar por", selection: $model.order) {
+                ForEach(Order.allCases, id: \.self) { option in
+                    Text(option.title(searching: !model.text.isEmpty)).tag(option)
+                }
+            }.pickerStyle(.inline)
+        } label: {
+            HStack(spacing: 4) {
+                Image(systemName: "arrow.up.arrow.down")
+                Text("Ordenar")
+            }.font(.system(size: 12, weight: .medium))
+                .foregroundStyle(model.order == .best ? Color.secondary : Color.lupa)
+        }.menuStyle(.borderlessButton).fixedSize()
+            .help("Ordenar por · " + model.order.title(searching: !model.text.isEmpty))
     }
 }

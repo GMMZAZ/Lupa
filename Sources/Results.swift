@@ -243,7 +243,7 @@ final class ResultsTable: NSTableView, NSTableViewDataSource, NSTableViewDelegat
     override func menu(for event: NSEvent) -> NSMenu? {
         model?.activatePane()
         let index = row(at: convert(event.locationInWindow, from: nil))
-        guard rows.indices.contains(index) else { return nil }
+        guard rows.indices.contains(index) else { return model?.sortMenu() }
         if !selectedRowIndexes.contains(index) {selectRowIndexes([index], byExtendingSelection: false)}
         let item = rows[index]
         contextItem = item

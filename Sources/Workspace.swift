@@ -134,8 +134,24 @@ extension Model {
         guard workspace.sheet == nil,!workspace.transferring else {return}
         workspace.sheet = WorkspaceRequest(action:action,items:items,base:action == .smart ? workspace.activePane.root:root)
     }
+    func sortMenu() -> NSMenu {
+        let menu = NSMenu(title:"Ordenar por")
+        for option in Order.allCases {
+            let item = MenuAction(title:option.title(searching:!text.isEmpty),action:nil,keyEquivalent:"")
+            item.execute = { [weak self] in self?.order = option }
+            item.target = item
+            item.action = #selector(MenuAction.run)
+            item.state = order == option ? .on : .off
+            menu.addItem(item)
+        }
+        return menu
+    }
+
     func appendActions(_ menu:NSMenu) {
         let items=selection
+        let sort = menu.addItem(withTitle:"Ordenar por",action:nil,keyEquivalent:"")
+        sort.image = NSImage(systemSymbolName:"arrow.up.arrow.down",accessibilityDescription:nil)
+        sort.submenu = sortMenu()
         guard !items.isEmpty else {return}
         func add(_ name:String,_ symbol:String,_ run:@escaping()->Void) {
             let item=MenuAction(title:name,action:nil,keyEquivalent:"")

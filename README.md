@@ -1,6 +1,6 @@
-# Lupa 2.5.4 para macOS
+# Lupa 2.5.5 para macOS
 
-Explorador y buscador local de archivos. Compilado para Apple Silicon con firma local. La carpeta de instalación es `~/Applications/Lupa.app`. [Descargar Lupa 2.5.4](https://raw.githubusercontent.com/GMMZAZ/Lupa/main/Lupa-2.5.4-macOS-arm64.zip).
+Explorador y buscador local de archivos. Compilado para Apple Silicon con firma local. La carpeta de instalación es `~/Applications/Lupa.app`. [Descargar Lupa 2.5.5](https://raw.githubusercontent.com/GMMZAZ/Lupa/main/Lupa-2.5.5-macOS-arm64.zip).
 
 ![Búsqueda de electromagnetismo en dos carpetas de prueba](Global.png)
 
@@ -112,6 +112,8 @@ Pulsa **⌥Espacio** mientras Lupa esté en ejecución. Puedes deshabilitar el a
 - El atajo envía una búsqueda mediante `lupa-guim://buscar?q=electromagnetismo`. La vía externa se limita a búsquedas. Si necesitas recrear el atajo, añade **Solicitar entrada** de texto, **Codificar URL** sobre esa entrada, **URL** con `lupa-guim://buscar?q=` y la variable codificada, y **Abrir URLs**. El código de App Intents se incluye para una futura compilación con extracción de metadatos de Xcode. La compilación de línea de comandos utiliza el atajo.
 
 ## Explorar y ordenar
+
+- Pulsa **Ordenar** en la barra de filtros o haz clic derecho en un archivo y elige **Ordenar por**. Cada panel permite ordenar por nombre, fecha de modificación, tamaño o tipo. El modo automático muestra primero las carpetas y usa la relevancia al buscar.
 
 - ⌘O elige carpeta, ⌘F enfoca el buscador, ⌘R actualiza, ⇧⌘. incluye archivos ocultos, ⌘↑ sube un nivel. Para ir atrás o adelante usa las flechas de la barra superior o ⌘[ y ⌘].
 - ⌘T abre otra pestaña de la ubicación actual. ⌘W cierra la pestaña o la ventana. ⌘1 muestra la cuadrícula, ⌘2 la lista.

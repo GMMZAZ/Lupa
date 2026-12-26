@@ -690,12 +690,7 @@ final class Model: ObservableObject {
         }
         let named = namedPaths ?? Set(names.map(\.path))
         var rows=names + hits.filter{!named.contains($0.path) && stamps[$0.path]?.timeIntervalSince1970 == $0.modified.timeIntervalSince1970}
-        switch query.order {
-        case .best:break
-        case .name:rows.sort{$0.key<$1.key}
-        case .date:rows.sort{$0.modified>$1.modified}
-        case .size:rows.sort{($0.bytes ?? -1)>($1.bytes ?? -1)}
-        }
+        if query.order != .best {rows.sort(by:query.precedes)}
         return rows
     }
 

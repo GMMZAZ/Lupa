@@ -32,7 +32,16 @@ enum Kind: String, CaseIterable {
 }
 
 enum Order: String, CaseIterable {
-    case best = "Relevancia", date = "Más recientes", name = "Nombre", size = "Mayor tamaño"
+    case best = "Automático"
+    case name = "Nombre · A a Z", reverseName = "Nombre · Z a A"
+    case date = "Fecha de modificación · Recientes primero"
+    case oldest = "Fecha de modificación · Antiguos primero"
+    case size = "Tamaño · Mayor primero", smallest = "Tamaño · Menor primero"
+    case type = "Tipo de archivo"
+
+    func title(searching: Bool) -> String {
+        self == .best && searching ? "Relevancia" : rawValue
+    }
 }
 
 func normalized(_ text: String) -> String {
@@ -141,11 +150,31 @@ struct Query: Equatable {
         return nil
     }
 
-    private func precedes(_ a:Entry,_ b:Entry)->Bool {
+    func precedes(_ a:Entry,_ b:Entry)->Bool {
         switch order {
-        case .name: if a.key != b.key {return a.key < b.key}
-        case .size: if a.bytes != b.bytes {return (a.bytes ?? -1) > (b.bytes ?? -1)}
+        case .name, .reverseName:
+            let result = a.key.localizedStandardCompare(b.key)
+            if result != .orderedSame {
+                return result == (order == .name ? .orderedAscending : .orderedDescending)
+            }
+        case .size, .smallest:
+            // Folders and entries with unknown sizes stay last in both directions.
+            if a.bytes != b.bytes {
+                guard let left = a.bytes, let right = b.bytes else {return a.bytes != nil}
+                return order == .size ? left > right : left < right
+            }
+        case .type:
+            if a.kind != b.kind {
+                if a.kind == .folder || b.kind == .folder {return a.kind == .folder}
+                return a.kind.rawValue < b.kind.rawValue
+            }
+            if a.kind != .folder && a.ext != b.ext {return a.ext < b.ext}
+        case .oldest: if a.modified != b.modified {return a.modified < b.modified}
         case .date,.best: if a.modified != b.modified {return a.modified > b.modified}
+        }
+        if order != .best && a.key != b.key {
+            let comparison = a.key.localizedStandardCompare(b.key)
+            if comparison != .orderedSame {return comparison == .orderedAscending}
         }
         return a.path < b.path
     }

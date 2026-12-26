@@ -242,7 +242,7 @@ final class FileCollection:NSCollectionView, NSCollectionViewDataSource {
     private var contextItem: Entry?
     override func menu(for event:NSEvent)->NSMenu? {
         model?.activatePane()
-        guard let path=tilePath(at:convert(event.locationInWindow,from:nil)) else {return nil}
+        guard let path=tilePath(at:convert(event.locationInWindow,from:nil)) else {return model?.sortMenu()}
         contextItem = entries[path.item]
         if !selectionIndexPaths.contains(path){selectionIndexPaths=[path]}
         publish()
